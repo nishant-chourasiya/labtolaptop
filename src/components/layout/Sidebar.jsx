@@ -34,7 +34,7 @@ import {
   getTopicRelevanceScore,
 } from '../../data/catalogFilters.js';
 import { UI_STRINGS } from '../../data/uiStrings';
-import { useBioSimStore } from '../../store/useBioSimStore';
+import { useLabToLaptopStore } from '../../store/useLabToLaptopStore';
 
 const ICONS = {
   HeartPulse,
@@ -86,7 +86,7 @@ export default function Sidebar() {
     setCatalogSubjectFilter,
     setCatalogSearchAcrossSubjects,
     clearCatalogFilters,
-  } = useBioSimStore();
+  } = useLabToLaptopStore();
 
   const [collapsedSubjects, setCollapsedSubjects] = useState({});
   const topicListRef = useRef(null);

@@ -1,10 +1,10 @@
-# BioSim Lab — AI Context
+# LabToLaptop — AI Context
 
 This document describes the repository as it exists today. Read it before changing code. If implementation and this document ever disagree, inspect the implementation and update this document only when the user asks for documentation changes.
 
 ## 1. Project Identity and Core Rules
 
-BioSim Lab is a bilingual (`en` / `hi`, shown as **EN / हिंदी**) interactive learning platform. It combines 2D and 3D simulations, live parameter controls, telemetry, guided activities, and quizzes for:
+LabToLaptop is a bilingual (`en` / `hi`, shown as **EN / हिंदी**) interactive learning platform. It combines 2D and 3D simulations, live parameter controls, telemetry, guided activities, and quizzes for:
 
 - Biology
 - Chemistry
@@ -37,7 +37,7 @@ Topic launch flow:
 
 `src/data/curriculum.js` assembles topic metadata from the subject registries and adds `subjectId`, normalized `level`, and catalog status. It exports `CURRICULUM`, `CURRICULUM_BY_SUBJECT`, and `CURRICULUM_TOPIC_MAP`. Normally, adding a module to the correct subject registry is sufficient; do not duplicate the topic manually in `curriculum.js`.
 
-The Zustand store in `src/store/useBioSimStore.js` contains the active module/subject, view mode, play state, parameter values, sidebar state, search and filter state, language, and completion state. Completion and language are saved under `biosim_lab_progress_v1`; search filters and live parameters are in-memory state.
+The Zustand store in `src/store/useLabToLaptopStore.js` contains the active module/subject, view mode, play state, parameter values, sidebar state, search and filter state, language, and completion state. Completion and language are saved under `labtolaptop_progress_v1`; existing data under the previous progress key is migrated on first load. Search filters and live parameters are in-memory state.
 
 ## 3. Repository Map
 
@@ -85,7 +85,7 @@ Generated `dist/`, installed `node_modules/`, and `.git/` are not source extensi
     ├── simulations/
     │   └── models.js                # Existing physiological model functions
     ├── store/
-    │   └── useBioSimStore.js
+    │   └── useLabToLaptopStore.js
     └── utils/
         └── canvasHelpers.js
 ```
@@ -156,7 +156,7 @@ The Chemistry and Computer Science registries include older modules beyond the n
 Treat these as shared infrastructure. Change them only when the request explicitly requires it, and then keep the change minimal:
 
 - Routing and view switching: `src/App.jsx`
-- Shared state and persistence: `src/store/useBioSimStore.js`
+- Shared state and persistence: `src/store/useLabToLaptopStore.js`
 - Topic/model/view dispatch: `src/modules/registry.js`
 - Subject and curriculum composition: `src/data/subjects.js`, `src/data/curriculum.js`
 - Search and ranking: `src/data/catalogFilters.js`

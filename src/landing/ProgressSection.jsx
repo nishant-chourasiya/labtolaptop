@@ -1,9 +1,9 @@
 import { CheckCircle2, Medal } from 'lucide-react';
 import { SUBJECTS } from '../data/subjects.js';
-import { useBioSimStore } from '../store/useBioSimStore';
+import { useLabToLaptopStore } from '../store/useLabToLaptopStore';
 
 export default function ProgressSection({ topics, language }) {
-  const completedModules = useBioSimStore((state) => state.completedModules);
+  const completedModules = useLabToLaptopStore((state) => state.completedModules);
   const isEnglish = language === 'en';
   const completedCount = topics.filter((topic) =>
     completedModules.includes(topic.id)

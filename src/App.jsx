@@ -3,15 +3,15 @@ import LandingPage from './landing/LandingPage.jsx';
 import LabWorkspace from './lab/LabWorkspace.jsx';
 import { CURRICULUM_BY_SUBJECT, CURRICULUM_TOPIC_MAP } from './data/curriculum.js';
 import { SUBJECT_MAP } from './data/subjects.js';
-import { useBioSimStore } from './store/useBioSimStore';
+import { useLabToLaptopStore } from './store/useLabToLaptopStore';
 
 export default function App() {
   const [activeView, setActiveView] = useState('landing');
   const [hasOpenedLab, setHasOpenedLab] = useState(false);
-  const setActiveModule = useBioSimStore((state) => state.setActiveModule);
-  const activeSubject = useBioSimStore((state) => state.activeSubject);
-  const setActiveSubject = useBioSimStore((state) => state.setActiveSubject);
-  const setSidebarOpen = useBioSimStore((state) => state.setSidebarOpen);
+  const setActiveModule = useLabToLaptopStore((state) => state.setActiveModule);
+  const activeSubject = useLabToLaptopStore((state) => state.activeSubject);
+  const setActiveSubject = useLabToLaptopStore((state) => state.setActiveSubject);
+  const setSidebarOpen = useLabToLaptopStore((state) => state.setSidebarOpen);
 
   const openLab = (subjectId = 'all') => {
     const targetSubject =

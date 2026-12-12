@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Lightbulb, MessageCircleQuestion } from 'lucide-react';
 import { CURRICULUM_TOPIC_MAP } from '../data/curriculum.js';
-import { useBioSimStore } from '../store/useBioSimStore';
+import { useLabToLaptopStore } from '../store/useLabToLaptopStore';
 
 const PROMPTS = [
   { id: 'hint', en: 'Give me a hint', hi: 'एक संकेत दें' },
@@ -11,7 +11,7 @@ const PROMPTS = [
 
 export default function AIMentorSection({ language }) {
   const [selectedPrompt, setSelectedPrompt] = useState('hint');
-  const activeModule = useBioSimStore((state) => state.activeModule);
+  const activeModule = useLabToLaptopStore((state) => state.activeModule);
   const topic = CURRICULUM_TOPIC_MAP[activeModule];
   const isEnglish = language === 'en';
 

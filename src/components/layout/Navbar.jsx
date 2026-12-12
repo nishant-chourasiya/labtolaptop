@@ -11,7 +11,7 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import { useBioSimStore } from '../../store/useBioSimStore';
+import { useLabToLaptopStore } from '../../store/useLabToLaptopStore';
 import { UI_STRINGS } from '../../data/uiStrings';
 import { CURRICULUM, CURRICULUM_BY_SUBJECT } from '../../data/curriculum.js';
 
@@ -36,7 +36,7 @@ export default function Navbar({ onGoHome, hasSimulation = true }) {
     setCatalogSearchAcrossSubjects,
     setCatalogSubjectFilter,
     setSidebarOpen,
-  } = useBioSimStore();
+  } = useLabToLaptopStore();
 
   const t = UI_STRINGS[language];
   const subjectTopics =

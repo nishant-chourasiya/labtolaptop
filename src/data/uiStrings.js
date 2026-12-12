@@ -1,6 +1,6 @@
 export const UI_STRINGS = {
   en: {
-    appName: 'BioSim Lab',
+    appName: 'LabToLaptop',
     appTagline: 'Interactive 2D & 3D Learning Lab',
     home: 'Home',
     play: 'Play',
@@ -51,7 +51,7 @@ export const UI_STRINGS = {
     },
   },
   hi: {
-    appName: 'BioSim Lab',
+    appName: 'LabToLaptop',
     appTagline: 'इंटरैक्टिव 2D और 3D अध्ययन लैब',
     home: 'होम',
     play: 'चलाएँ',

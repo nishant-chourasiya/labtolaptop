@@ -12,7 +12,7 @@ import {
 import { SUBJECTS } from '../data/subjects.js';
 import { filterCatalogTopics } from '../data/catalogFilters.js';
 import { CURRICULUM, CURRICULUM_BY_SUBJECT } from '../data/curriculum.js';
-import { useBioSimStore } from '../store/useBioSimStore';
+import { useLabToLaptopStore } from '../store/useLabToLaptopStore';
 import CatalogSearchFilters from './CatalogSearchFilters.jsx';
 import SubjectSection from './SubjectSection.jsx';
 import TopicCard from './TopicCard.jsx';
@@ -34,25 +34,25 @@ const SUBJECT_ICONS = {
 export default function LandingPage({ onLaunchLab, onLaunchTopic }) {
   const [activeSubject, setActiveSubject] = useState('all');
   const topicsRef = useRef(null);
-  const language = useBioSimStore((state) => state.language);
-  const setLanguage = useBioSimStore((state) => state.setLanguage);
-  const setStoreActiveSubject = useBioSimStore((state) => state.setActiveSubject);
-  const setCatalogSubjectFilter = useBioSimStore(
+  const language = useLabToLaptopStore((state) => state.language);
+  const setLanguage = useLabToLaptopStore((state) => state.setLanguage);
+  const setStoreActiveSubject = useLabToLaptopStore((state) => state.setActiveSubject);
+  const setCatalogSubjectFilter = useLabToLaptopStore(
     (state) => state.setCatalogSubjectFilter
   );
-  const clearCatalogFilters = useBioSimStore((state) => state.clearCatalogFilters);
-  const catalogSearch = useBioSimStore((state) => state.catalogSearch);
-  const catalogSubjectFilter = useBioSimStore(
+  const clearCatalogFilters = useLabToLaptopStore((state) => state.clearCatalogFilters);
+  const catalogSearch = useLabToLaptopStore((state) => state.catalogSearch);
+  const catalogSubjectFilter = useLabToLaptopStore(
     (state) => state.catalogSubjectFilter
   );
-  const catalogSearchAcrossSubjects = useBioSimStore(
+  const catalogSearchAcrossSubjects = useLabToLaptopStore(
     (state) => state.catalogSearchAcrossSubjects
   );
-  const catalogLevelFilter = useBioSimStore(
+  const catalogLevelFilter = useLabToLaptopStore(
     (state) => state.catalogLevelFilter
   );
-  const catalogModeFilter = useBioSimStore((state) => state.catalogModeFilter);
-  const storeActiveSubject = useBioSimStore((state) => state.activeSubject);
+  const catalogModeFilter = useLabToLaptopStore((state) => state.catalogModeFilter);
+  const storeActiveSubject = useLabToLaptopStore((state) => state.activeSubject);
   const visibleTopics = filterCatalogTopics({
     topics: CURRICULUM,
     query: catalogSearch,
@@ -172,7 +172,7 @@ export default function LandingPage({ onLaunchLab, onLaunchTopic }) {
                   <Dna className="h-5 w-5 text-cyan-300" />
                 </div>
                 <div>
-                  <p className="font-extrabold tracking-tight text-white">BioSim Lab</p>
+                  <p className="font-extrabold tracking-tight text-white">LabToLaptop</p>
                   <p className="text-[10px] text-slate-500">
                     {language === 'en' ? 'Learn by experimenting' : 'प्रयोग करके सीखें'}
                   </p>

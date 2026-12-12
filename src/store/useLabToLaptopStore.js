@@ -2,7 +2,8 @@ import { create } from 'zustand';
 import { DEFAULT_PARAMS, TOPIC_MAP } from '../modules/registry';
 import { CURRICULUM_TOPIC_MAP } from '../data/curriculum.js';
 
-const STORAGE_KEY = 'biosim_lab_progress_v1';
+const STORAGE_KEY = 'labtolaptop_progress_v1';
+const LEGACY_STORAGE_KEY = 'biosim_lab_progress_v1';
 
 const LEGACY_ID_MAP = {
   heart: 'cardiac-cycle-ecg',
@@ -22,13 +23,22 @@ function migrateCompletedIds(list) {
 
 function loadSavedState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const savedState = localStorage.getItem(STORAGE_KEY);
+    const raw = savedState || localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return { completedModules: [], language: 'en' };
     const parsed = JSON.parse(raw);
-    return {
+    const state = {
       completedModules: migrateCompletedIds(parsed.completedModules),
       language: parsed.language === 'hi' ? 'hi' : 'en',
     };
+    if (!savedState) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Keep migrated progress available in memory if persistence is unavailable.
+      }
+    }
+    return state;
   } catch {
     return { completedModules: [], language: 'en' };
   }
@@ -49,7 +59,7 @@ const initialSaved = loadSavedState();
 
 export { DEFAULT_PARAMS };
 
-export const useBioSimStore = create((set) => ({
+export const useLabToLaptopStore = create((set) => ({
   activeModule: 'osmosis-water-potential',
   activeSubject: 'all',
   viewMode: '2d',

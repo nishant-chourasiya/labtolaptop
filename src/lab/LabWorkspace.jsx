@@ -15,7 +15,7 @@ import ParameterControls from '../components/workspace/ParameterControls';
 import LearningSection from '../components/workspace/LearningSection';
 import Simulation2DView from '../components/simulations2d/Simulation2DView';
 import Simulation3DView from '../components/simulations3d/Simulation3DView';
-import { useBioSimStore } from '../store/useBioSimStore';
+import { useLabToLaptopStore } from '../store/useLabToLaptopStore';
 import { TOPIC_MAP, computeModuleModel } from '../modules/registry';
 import { CURRICULUM_TOPIC_MAP } from '../data/curriculum.js';
 import { SUBJECT_MAP } from '../data/subjects.js';
@@ -39,7 +39,7 @@ export default function LabWorkspace({ onGoHome }) {
     markCompleted,
     toggleCompleted,
     resetTick,
-  } = useBioSimStore();
+  } = useLabToLaptopStore();
 
   const registeredTopic = TOPIC_MAP[activeModule];
   const curriculumTopic = CURRICULUM_TOPIC_MAP[activeModule];

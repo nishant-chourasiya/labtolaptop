@@ -1,6 +1,6 @@
 import { Search, X } from 'lucide-react';
 import { SUBJECTS } from '../data/subjects.js';
-import { useBioSimStore } from '../store/useBioSimStore';
+import { useLabToLaptopStore } from '../store/useLabToLaptopStore';
 
 const LEVELS = [
   { id: 'all', en: 'All levels', hi: 'सभी स्तर' },
@@ -37,7 +37,7 @@ export default function CatalogSearchFilters({
     setCatalogModeFilter,
     clearCatalogFilters,
     language,
-  } = useBioSimStore();
+  } = useLabToLaptopStore();
   const isEnglish = language === 'en';
   const hasFilters =
     catalogSearch ||
