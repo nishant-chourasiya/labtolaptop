@@ -187,11 +187,13 @@ export default function LandingPage({ onLaunchLab, onLaunchTopic }) {
                 {language === 'en' ? 'EN → हिंदी' : 'हिंदी → EN'}
               </button>
             </div>
-            <SubjectSwitcher
-              activeSubject={activeSubject}
-              language={language}
-              onChange={selectSubject}
-            />
+            <div className="hidden md:block">
+              <SubjectSwitcher
+                activeSubject={activeSubject}
+                language={language}
+                onChange={selectSubject}
+              />
+            </div>
             <CatalogSearchFilters
               resultCount={visibleTopics.length}
               totalCount={CURRICULUM.length}
