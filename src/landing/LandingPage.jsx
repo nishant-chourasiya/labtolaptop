@@ -79,12 +79,13 @@ export default function LandingPage({ onLaunchLab, onLaunchTopic }) {
     setActiveSubject('all');
     setStoreActiveSubject('all');
   };
-  const hasActiveFilters =
-    catalogSearch ||
+  const hasActiveSearchOrFilter = Boolean(
+    catalogSearch.trim() ||
     catalogSubjectFilter !== 'all' ||
     !catalogSearchAcrossSubjects ||
     catalogLevelFilter !== 'all' ||
-    catalogModeFilter !== 'all';
+    catalogModeFilter !== 'all'
+  );
   const activeFilterLabels = [];
   if (catalogSubjectFilter !== 'all') {
     const subject = SUBJECTS.find((item) => item.id === catalogSubjectFilter);
@@ -209,7 +210,11 @@ export default function LandingPage({ onLaunchLab, onLaunchTopic }) {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
-        <section id="hero" aria-labelledby="hero-heading" className="grid gap-8 py-10 sm:py-14 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:py-20">
+        <section
+          id="hero"
+          aria-labelledby="hero-heading"
+          className={`${hasActiveSearchOrFilter ? 'hidden md:grid' : 'grid'} gap-8 py-10 sm:py-14 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:py-20`}
+        >
           <div>
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-cyan-200 sm:text-xs">
               <Sparkles className="h-3.5 w-3.5" />
@@ -308,9 +313,11 @@ export default function LandingPage({ onLaunchLab, onLaunchTopic }) {
           id="subject-topics"
           aria-labelledby="domains-heading"
           tabIndex={-1}
-          className="scroll-mt-[36rem] py-8 outline-none sm:scroll-mt-[22rem] lg:scroll-mt-56"
+          className={`scroll-mt-[36rem] ${hasActiveSearchOrFilter ? 'py-3 md:py-8' : 'py-8'} outline-none sm:scroll-mt-[22rem] lg:scroll-mt-56`}
         >
-          <div className="mb-6 max-w-3xl">
+          <div
+            className={`mb-6 max-w-3xl ${hasActiveSearchOrFilter ? 'hidden md:block' : ''}`}
+          >
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
               {copy.topicsEyebrow}
             </p>
@@ -323,7 +330,7 @@ export default function LandingPage({ onLaunchLab, onLaunchTopic }) {
           </div>
 
           <div className="space-y-6">
-            {hasActiveFilters && (
+            {hasActiveSearchOrFilter && (
               <div
                 role="status"
                 aria-live="polite"
@@ -399,9 +406,9 @@ export default function LandingPage({ onLaunchLab, onLaunchTopic }) {
                 subject={subject}
                 topics={visibleTopics.filter((topic) => topic.subjectId === subject.id)}
                 language={language}
+                onLaunchLab={onLaunchLab}
                 onLaunchTopic={onLaunchTopic}
                 onSelectSubject={selectSubject}
-                isSelected={catalogSubjectFilter === subject.id}
               />
             ))}
             {visibleTopics.length === 0 && (
@@ -419,30 +426,32 @@ export default function LandingPage({ onLaunchLab, onLaunchTopic }) {
           </div>
         </section>
 
-        <InteractiveShowcase
-          topics={visibleTopics}
-          language={language}
-          onLaunchTopic={onLaunchTopic}
-        />
-        <GuidedLearningPaths
-          topics={CURRICULUM}
-          language={language}
-          onLaunchTopic={onLaunchTopic}
-        />
-        <AIMentorSection language={language} />
-        <CertificationsSection
-          topics={CURRICULUM}
-          language={language}
-        />
-        <ProgressSection
-          topics={CURRICULUM}
-          language={language}
-        />
-        <RealProjectsSection
-          topics={CURRICULUM}
-          language={language}
-          onLaunchTopic={onLaunchTopic}
-        />
+        <div className={hasActiveSearchOrFilter ? 'hidden md:block' : ''}>
+          <InteractiveShowcase
+            topics={visibleTopics}
+            language={language}
+            onLaunchTopic={onLaunchTopic}
+          />
+          <GuidedLearningPaths
+            topics={CURRICULUM}
+            language={language}
+            onLaunchTopic={onLaunchTopic}
+          />
+          <AIMentorSection language={language} />
+          <CertificationsSection
+            topics={CURRICULUM}
+            language={language}
+          />
+          <ProgressSection
+            topics={CURRICULUM}
+            language={language}
+          />
+          <RealProjectsSection
+            topics={CURRICULUM}
+            language={language}
+            onLaunchTopic={onLaunchTopic}
+          />
+        </div>
       </main>
     </div>
   );
