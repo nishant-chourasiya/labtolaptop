@@ -2,11 +2,30 @@ import { ArrowRight } from 'lucide-react';
 import { CURRICULUM_TIERS } from '../data/curriculum.js';
 import TopicCard from './TopicCard.jsx';
 
-export default function SubjectSection({ subject, topics, language, onLaunchTopic }) {
+export default function SubjectSection({
+  subject,
+  topics,
+  language,
+  onLaunchTopic,
+  onSelectSubject,
+  isSelected,
+}) {
+  const handleSectionClick = (event) => {
+    if (
+      event.target.closest(
+        'button, a, input, select, textarea, [role="button"], [role="link"]'
+      )
+    ) {
+      return;
+    }
+    onSelectSubject(subject.id);
+  };
+
   return (
     <section
       id={`subject-${subject.id}`}
       className="min-w-0 scroll-mt-44 rounded-3xl border border-slate-800 bg-slate-900/50 p-4 sm:p-6"
+      onClick={handleSectionClick}
     >
       <div className="mb-6 grid gap-4 border-b border-slate-800 pb-5 lg:grid-cols-[1fr_auto] lg:items-end">
         <div className="min-w-0">
@@ -14,7 +33,17 @@ export default function SubjectSection({ subject, topics, language, onLaunchTopi
             {subject.examFocus[language]}
           </p>
           <h3 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            {subject.title[language]}
+            <button
+              type="button"
+              aria-pressed={isSelected}
+              onClick={(event) => {
+                event.stopPropagation();
+                onSelectSubject(subject.id);
+              }}
+              className="text-left hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+            >
+              {subject.title[language]}
+            </button>
           </h3>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
             {subject.description[language]}

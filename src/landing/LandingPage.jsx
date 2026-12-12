@@ -377,9 +377,13 @@ export default function LandingPage({ onLaunchLab, onLaunchTopic }) {
                   const tierLabel = tierLabels[topic.tier]?.[language] || topic.tier;
                   return (
                     <div key={topic.id} className="flex min-w-0 flex-col">
-                      <p className="mb-2 rounded-full text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+                      <button
+                        type="button"
+                        onClick={() => selectSubject(topic.subjectId)}
+                        className="mb-2 self-start rounded-full text-left text-[10px] font-bold uppercase tracking-wider text-cyan-300 hover:text-cyan-200"
+                      >
                         {subject?.title[language]} · {tierLabel}
-                      </p>
+                      </button>
                       <TopicCard
                         topic={topic}
                         language={language}
@@ -396,6 +400,8 @@ export default function LandingPage({ onLaunchLab, onLaunchTopic }) {
                 topics={visibleTopics.filter((topic) => topic.subjectId === subject.id)}
                 language={language}
                 onLaunchTopic={onLaunchTopic}
+                onSelectSubject={selectSubject}
+                isSelected={catalogSubjectFilter === subject.id}
               />
             ))}
             {visibleTopics.length === 0 && (
