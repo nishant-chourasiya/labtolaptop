@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import LandingPage from './landing/LandingPage.jsx';
 import LabWorkspace from './lab/LabWorkspace.jsx';
 import { CURRICULUM_BY_SUBJECT, CURRICULUM_TOPIC_MAP } from './data/curriculum.js';
@@ -12,6 +12,13 @@ export default function App() {
   const activeSubject = useLabToLaptopStore((state) => state.activeSubject);
   const setActiveSubject = useLabToLaptopStore((state) => state.setActiveSubject);
   const setSidebarOpen = useLabToLaptopStore((state) => state.setSidebarOpen);
+
+  useEffect(() => {
+    document.title =
+      activeView === 'lab'
+        ? `${SUBJECT_MAP[activeSubject]?.title.en || 'Interactive'} Lab | LabToLaptop`
+        : 'LabToLaptop — Interactive Biology, Chemistry, Computer Science & Web Dev Labs';
+  }, [activeView, activeSubject]);
 
   const openLab = (subjectId = 'all') => {
     const targetSubject =
